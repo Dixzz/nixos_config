@@ -19,11 +19,11 @@
 
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
-      #inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     dms-plugin-registry = {
       url = "github:AvengeMedia/dms-plugin-registry";
-      #inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     gram-extensions = {
       #url = "git+https://codeberg.org/niklaskorz/nix-gram-extensions?ref=main";
@@ -63,7 +63,6 @@
         nvf.nixosModules.default
         #noctalia.nixosModules.default
         #niri.nixosModules.niri
-
         ./configuration.nix
       ];
     };

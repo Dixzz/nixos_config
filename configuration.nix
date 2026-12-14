@@ -60,7 +60,7 @@ in {
   programs.dms-shell = {
     enable = true;
     package = dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    #systemd.enable = true;
+    systemd.enable = false;
   };
   programs.nvf = {
     enable = true;
@@ -288,6 +288,8 @@ in {
     };
   };
 
+  programs.kdeconnect.enable = true;
+
   environment.sessionVariables = {
     GTK_USE_PORTAL = "1";
   };
@@ -483,8 +485,19 @@ in {
     #media-session.enable = true;
   };
 
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true; # Creates a symlink from docker to podman
+    defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
+  };
+
+  boot.binfmt = {
+    emulatedSystems = ["aarch64-linux"];
+    preferStaticEmulators = true; # Required for podman compatibility
+  };
+
   # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
+  services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.fed = {
@@ -496,6 +509,7 @@ in {
       "storage"
       "dialout"
       "disk"
+      "podman"
     ];
     packages = with pkgs; [
       #  thunderbird
@@ -550,6 +564,7 @@ in {
     #noctalia
     #noctalia-shell
     wl-clipboard
+    wl-recorder
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     fish
     git
